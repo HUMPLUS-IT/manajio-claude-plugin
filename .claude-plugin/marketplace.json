@@ -1,0 +1,12 @@
+{
+  "name": "manajio",
+  "owner": { "name": "HUMPLUS-IT" },
+  "metadata": { "description": "Plugin Manajio untuk Claude Code" },
+  "plugins": [
+    {
+      "name": "manajio",
+      "source": "./plugins/manajio",
+      "description": "Akses Manajio Meet, Task, dan Goal dari Claude Code lewat Manajio AI (MCP)."
+    }
+  ]
+}
