@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "manajio": {
+      "type": "http",
+      "url": "https://staging-one-ai.apps.hsf.my.id/mcp"
+    }
+  }
+}
