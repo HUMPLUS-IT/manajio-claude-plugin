@@ -21,6 +21,7 @@ Repo ini private, jadi `marketplace add` butuh akses GitHub ke HUMPLUS-IT.
 | Skill `manajio` | Mengarahkan Claude memakai tool yang tepat dan menjelaskan bahwa perubahan data hanya berupa usulan |
 | `/manajio:brief [hari]` | Briefing: task jatuh tempo, keputusan rapat, progres goal |
 | `/manajio:task <judul> [due] [PIC]` | Mengusulkan task baru |
+| `/manajio:record <file atau link> [judul]` | Memasukkan rekaman rapat ke Meet: unggah file dari komputer (link sekali pakai), impor dari link, atau link halaman rekam |
 
 **Keamanan:** AI tidak pernah mengubah data Manajio langsung. Semua `propose_*` menunggu konfirmasi user di aplikasi. Data terbatas pada user dan company yang terikat ke login.
 
