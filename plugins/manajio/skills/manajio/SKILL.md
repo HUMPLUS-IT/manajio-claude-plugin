@@ -14,6 +14,12 @@ Data Manajio milik user (Meet, Task, Goal) tersedia lewat tools server MCP `mana
   - dokumen perusahaan: `search_knowledge`
   - project: `list_projects`, lalu `get_project_memory`
   - rekap: `my_activity`
+- **Rekaman rapat:** audio tidak bisa dikirim lewat argumen tool. Pilih salah satu:
+  - link rekaman → `import_recording`;
+  - file di komputer user (Claude Code) → `create_recording_upload`, lalu `curl -T` ke link sekali pakai itu (lihat `/manajio:record`);
+  - selain itu → `record_meeting` (link halaman rekam Meet).
+
+  Rekaman masuk sebagai rapat di Meet; setelah diproses, baca dengan `ask_meetings`. Jangan mencoba mentranskrip sendiri.
 - **Pertanyaan yang lintas modul** atau yang kurang jelas boleh lewat `chat`: agen Manajio memilih datanya sendiri.
 - **"Task saya"** = task yang PIC-nya user ini.
 - **Mengubah data** (task baru, ubah task, realisasi KPI), selalu dua langkah:
