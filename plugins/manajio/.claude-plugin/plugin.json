@@ -1,6 +1,6 @@
 {
   "name": "manajio",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Akses Manajio Meet, Task, dan Goal dari Claude Code lewat Manajio AI (MCP): tanya rapat, task, goal/KPI, dokumen perusahaan, dan usulkan perubahan yang dikonfirmasi di aplikasi.",
   "author": {
     "name": "HUMPLUS-IT"
