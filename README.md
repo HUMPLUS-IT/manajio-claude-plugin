@@ -6,7 +6,8 @@ Akses data Manajio **Meet, Task, dan Goal** dari Claude Code lewat Manajio AI (s
 
 ```bash
 claude plugin marketplace add HUMPLUS-IT/manajio-claude-plugin
-claude plugin install manajio@manajio
+claude plugin install manajio@manajio            # prod: https://ai.manajio.com/mcp
+claude plugin install manajio-staging@manajio    # staging (tes): https://ai-staging.manajio.com/mcp
 ```
 
 Lalu di Claude Code jalankan `/mcp` → pilih **manajio** → **Authenticate**. Browser membuka halaman login Manajio AI. Tempelkan token personal Manajio di sana. Tokennya didapat dari aplikasi Manajio (menu "Hubungkan ke ChatGPT/Claude"), atau minta ke tim AI selama masa uji.
@@ -27,4 +28,9 @@ Repo ini private, jadi `marketplace add` butuh akses GitHub ke HUMPLUS-IT.
 
 ## Server
 
-Saat ini mengarah ke **staging**: `https://staging-one-ai.apps.hsf.my.id/mcp`. Begitu prod siap, `plugins/manajio/.mcp.json` diganti ke URL prod dan versi di `plugin.json` dinaikkan.
+| Plugin | Server MCP | Untuk |
+|---|---|---|
+| `manajio` | `https://ai.manajio.com/mcp` | Pengguna (prod) |
+| `manajio-staging` | `https://ai-staging.manajio.com/mcp` | Tes |
+
+Skill dan command kedua plugin sama. Kalau mengubah salah satu, ubah juga di folder plugin satunya. Command staging memakai prefix `/manajio-staging:` (mis. `/manajio-staging:record`).
