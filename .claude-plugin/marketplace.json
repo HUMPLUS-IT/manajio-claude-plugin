@@ -1,12 +1,21 @@
 {
   "name": "manajio",
-  "owner": { "name": "HUMPLUS-IT" },
-  "metadata": { "description": "Plugin Manajio untuk Claude Code" },
+  "owner": {
+    "name": "HUMPLUS-IT"
+  },
+  "metadata": {
+    "description": "Plugin Manajio untuk Claude Code"
+  },
   "plugins": [
     {
       "name": "manajio",
       "source": "./plugins/manajio",
-      "description": "Akses Manajio Meet, Task, dan Goal dari Claude Code lewat Manajio AI (MCP)."
+      "description": "Akses Manajio Meet, Task, dan Goal dari Claude Code lewat Manajio AI (MCP) - https://ai.manajio.com"
+    },
+    {
+      "name": "manajio-staging",
+      "source": "./plugins/manajio-staging",
+      "description": "STAGING untuk tes: Manajio AI di https://ai-staging.manajio.com"
     }
   ]
 }
