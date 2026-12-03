@@ -16,7 +16,7 @@ Data Manajio milik user (Meet, Task, Goal) tersedia lewat tools server MCP `mana
   - rekap: `my_activity`
 - **Rekaman rapat:** audio tidak bisa dikirim lewat argumen tool. Pilih salah satu:
   - link rekaman → `import_recording`;
-  - file di komputer user (Claude Code) → `create_recording_upload`, lalu `curl -T` ke link sekali pakai itu (lihat `/manajio:record`);
+  - file di komputer user (Claude Code) → `create_recording_upload`, lalu jalankan `command` dari hasilnya (`curl -T` dengan token sekali pakai, lihat `/manajio:record`);
   - selain itu → `record_meeting` (link halaman rekam Meet).
 
   Rekaman masuk sebagai rapat di Meet; setelah diproses, baca dengan `ask_meetings`. Jangan mencoba mentranskrip sendiri.
