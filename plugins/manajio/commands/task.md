@@ -1,20 +1,22 @@
 ---
-description: Usulkan task baru di Manajio Task (termasuk dari rapat), dikonfirmasi dulu
-argument-hint: "<judul task, atau 'dari rapat <nama rapat>'> [due YYYY-MM-DD] [PIC]"
+description: Propose new tasks in Manajio Task (also from a meeting), approved first
+argument-hint: "<task title, or 'from meeting <meeting name>'> [due YYYY-MM-DD] [assignee]"
 ---
 
-Saya ingin membuat task di Manajio: $ARGUMENTS
+I want to create a task in Manajio: $ARGUMENTS
 
-1. **Kalau saya minta task dari rapat:** ambil tindak lanjutnya dengan `ask_meetings` (PIC dan deadline). Cari project rapat itu dengan `list_projects` (field `name`), atau pakai judul rapatnya.
-2. **Cari project (workspace) yang cocok** dengan `list_workspaces`:
-   - Ada project dengan nama tersebut: pakai itu.
-   - Hanya ada satu project yang masuk akal: pakai itu.
-   - Ada beberapa dan ambigu: tanya saya dulu.
-   - **Tidak ada yang cocok:** jangan suruh saya membuatnya. Usulkan **project baru** dengan `propose_create_workspace` (nama = nama project di Meet, atau judul rapat).
-3. **Usulkan task-nya**: satu task → `propose_create_task`; beberapa task (mis. semua tindak lanjut rapat) → `propose_create_tasks` sekaligus. Isi judul, due date (YYYY-MM-DD), dan PIC kalau ada. Untuk project yang baru diusulkan, pakai `workspace_action_id` dari usulan itu.
-4. **Tampilkan semua usulan** (project baru kalau ada, plus daftar task) dan minta **satu** persetujuan.
-5. **Setelah saya setuju dengan jelas:** jalankan `confirm_action` untuk usulan project **dulu**, baru task-task-nya (boleh sekaligus dengan `confirm_actions`, urut project dulu). Kalau saya menolak, panggil `reject_action` untuk usulan-usulan itu.
-6. **Laporkan hasilnya:**
-   - `executed`: sebutkan link-nya.
-   - `failed`: sebutkan alasannya.
-   - `confirmed`: aplikasi Manajio yang akan menjalankannya.
+1. **If I ask for tasks from a meeting:** get its action items with `ask_meetings` (assignee and deadline). Find the meeting's project with `list_projects` (field `name`), or use the meeting title.
+2. **Find the matching project (workspace)** with `list_workspaces`:
+   - A project with that name exists: use it.
+   - Only one project makes sense: use it.
+   - Several and ambiguous: ask me first.
+   - **None matches:** do not tell me to create it. Propose a **new project** with `propose_create_workspace` (name = the Meet project name, or the meeting title).
+3. **Propose the tasks:** one task → `propose_create_task`; several (e.g. all action items of a meeting) → `propose_create_tasks` at once. Fill in the title, due date (YYYY-MM-DD), and assignee if known. For a project that was only just proposed, use its `workspace_action_id`.
+4. **Show every proposal** (the new project if any, plus the task list) and ask for **one** approval.
+5. **Once I clearly agree:** run `confirm_action` for the project proposal **first**, then for each task (or all at once with `confirm_actions`, project first). If I decline, call `reject_action` for those proposals.
+6. **Report the result:**
+   - `executed`: give the link.
+   - `failed`: give the reason.
+   - `confirmed`: the Manajio app will run it.
+
+Answer in my language.
