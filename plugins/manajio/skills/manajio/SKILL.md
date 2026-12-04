@@ -1,49 +1,49 @@
 ---
 name: manajio
-description: Use when the user asks about their work in Manajio - meetings (rapat, keputusan, tindak lanjut), tasks (task, tugas, PIC, deadline, workspace), goals/KPI (goal, GRD, target, realisasi), company documents/SOP, projects, or what they did recently. Also when they want to create or change a task or KPI in Manajio.
+description: Use when the user asks about their work in Manajio - meetings (rapat, keputusan, tindak lanjut), tasks (task, tugas, PIC, deadline, workspace), goals/KPI (goal, GRD, target, realisasi), company documents/SOP, projects, or what they did recently. Also when they want to create or change data in Manajio (tasks, projects, goals, KPIs, org structure, company profile, documents, recordings).
 ---
 
 # Manajio
 
-Data Manajio milik user (Meet, Task, Goal) tersedia lewat tools server MCP `manajio`.
+The user's Manajio data (Meet, Task, Goals) is available through the tools of the `manajio` MCP server.
 
-- **Ambil data lewat tools, jangan mengarang.** Pilih tool yang paling sempit:
-  - rapat: `ask_meetings`
-  - task: `list_workspaces`, lalu `get_workspace_tasks`
-  - goal/KPI: `list_goals`, lalu `get_goal`
-  - dokumen perusahaan: `search_knowledge`
-  - project: `list_projects`, lalu `get_project_memory`
-  - rekap: `my_activity`
-- **Rekaman rapat:** audio tidak bisa dikirim lewat argumen tool. Pilih salah satu:
-  - link rekaman → `import_recording`;
-  - file di komputer user (Claude Code) → `create_recording_upload`, lalu jalankan `command` dari hasilnya (`curl -T` dengan token sekali pakai, lihat `/manajio:record`);
-  - selain itu → `record_meeting` (link halaman rekam Meet).
+- **Get data from the tools, never make it up.** Pick the narrowest tool:
+  - meetings: `ask_meetings`
+  - tasks: `list_workspaces`, then `get_workspace_tasks`
+  - goals/KPIs: `list_goals`, then `get_goal`
+  - company documents: `search_knowledge`
+  - projects: `list_projects`, then `get_project_memory`
+  - recent activity: `my_activity`
+- **Meeting recordings:** audio cannot be passed as a tool argument. Use one of:
+  - a recording link → `import_recording`;
+  - a file on the user's computer (Claude Code) → `create_upload_link` with kind `recording` (or `create_recording_upload`), then run the `command` from its result (`curl -T` with a single-use token, see `/manajio:record`);
+  - otherwise → `record_meeting` (link to the Meet recording page).
 
-  Rekaman masuk sebagai rapat di Meet; setelah diproses, baca dengan `ask_meetings`. Jangan mencoba mentranskrip sendiri.
-- **Isi project dari cerita user** (perusahaan, tim, siapa memimpin apa, produk, pasar), mis. sebelum membuat goal:
-  - struktur organisasi → `propose_set_org_structure`: susun pohon unitnya **hanya** dari yang user ceritakan (nama unit, pemimpin, jumlah orang, sub-unit), tampilkan dulu ke user, baru minta persetujuan;
-  - profil perusahaan → `propose_set_company_profile` (industri, pemilik, WhatsApp, profil dalam markdown);
-  - lalu goal → `propose_create_goal`, dan kalau perlu `propose_generate_goal` / `propose_update_goal`. Menyetujui (approve) goal tetap di aplikasi Goals.
-- **User punya FILE** di komputernya (Claude Code): `create_upload_link` dengan `kind` yang sesuai, lalu jalankan `command` dari hasilnya (`curl -T`, token sekali pakai 20 menit):
-  - `recording`: rekaman rapat ke Meet (sama dengan `create_recording_upload`);
-  - `knowledge`: dokumen pdf/docx/txt/md ke pengetahuan user;
-  - `org_structure` / `company_profile`: pdf/jpg/png untuk project di Goals (isi `workspace_id`).
-- **Dokumen/SOP yang user tulis di percakapan** dan minta disimpan → `add_knowledge_document` (markdown); cari lagi dengan `search_knowledge`.
-- **Lainnya** (usulan, dua langkah seperti di bawah): undang orang ke project `propose_invite_member`, komentar di task `propose_add_comment`, tautkan rapat ke project `propose_link_meeting_project`, ubah tindak lanjut rapat `propose_update_action_item`. Tool yang belum aktif di server tidak muncul; sampaikan apa adanya.
-- **Pertanyaan yang lintas modul** atau yang kurang jelas boleh lewat `chat`: agen Manajio memilih datanya sendiri.
-- **"Task saya"** = task yang PIC-nya user ini.
-- **Mengubah data** (task baru, ubah task, realisasi KPI), selalu dua langkah:
-  1. Buat usulan dengan `propose_create_task` (banyak sekaligus: `propose_create_tasks`), `propose_update_task`, `propose_update_kpi`, atau `propose_*` lainnya. Tampilkan isinya ke user, lalu tanya "Jalankan?".
-  2. **Hanya kalau user menjawab setuju dengan jelas**, panggil `confirm_action` dengan `action_id`-nya. Kalau user menolak, panggil `reject_action`. Jangan pernah menjalankan usulan tanpa persetujuan.
-  - Hasil `confirm_action`:
-    - `executed`: sudah dijalankan; sebutkan hasil dan link-nya.
-    - `failed`: sampaikan alasannya.
-    - `confirmed`: aplikasi Manajio yang akan menjalankannya.
-  - Jangan bilang data sudah berubah sebelum statusnya `executed`. Usulan yang masih tertunda bisa dilihat dengan `list_actions`.
-- **Task untuk project yang belum ada di Task** (mis. "buatkan task dari rapat X"):
-  - Jangan suruh user membuat project sendiri.
-  - Usulkan project baru dengan `propose_create_workspace` (nama = nama project di Meet dari `list_projects`, atau judul rapat), lalu `propose_create_task` dengan `workspace_action_id`-nya. Di Task, 1 project = 1 workspace.
-  - Satu persetujuan untuk semuanya. Setelah itu `confirm_action` project dulu, baru task-task-nya.
-- **Ruang lingkup data:** semua data terbatas pada user dan company yang terikat ke login Manajio-nya. Kalau tool menolak atau datanya kosong, sampaikan apa adanya.
-- **Sumber:** sebutkan sumbernya, yaitu judul rapat beserta waktunya, atau nama file dokumen.
-- **Bahasa:** jawab dalam bahasa user, ringkas.
+  The recording becomes a meeting in Meet; once processed, read it with `ask_meetings`. Never try to transcribe it yourself.
+- **Fill a project from what the user tells you** (company, team, who leads what, product, market), e.g. before creating a goal:
+  - org structure → `propose_set_org_structure`: build the unit tree **only** from what the user said (unit names, heads, headcount, sub-units). Unit types are `division` (leadership, or a unit over other units), `department`, `sub_department`, `team`; a person's title goes in `head`. Show the tree to the user before asking for approval;
+  - company profile → `propose_set_company_profile` (industry, owner, WhatsApp, profile as markdown);
+  - then a goal → `propose_create_goal`, and if needed `propose_generate_goal` / `propose_update_goal`. Approving a goal stays in the Goals app.
+- **The user has a FILE** on their computer (Claude Code): `create_upload_link` with the matching `kind`, then run the `command` from its result (`curl -T`, single-use token valid for 20 minutes):
+  - `recording`: a meeting recording to Meet;
+  - `knowledge`: a pdf/docx/txt/md document to the user's knowledge;
+  - `org_structure` / `company_profile`: pdf/jpg/png for a project in Goals (set `workspace_id`).
+- **A document or SOP the user writes in the chat** and asks to keep → `add_knowledge_document` (markdown); find it again with `search_knowledge`.
+- **Other proposals** (two steps, as below): invite someone to a project `propose_invite_member`, comment on a task `propose_add_comment`, link a meeting to a project `propose_link_meeting_project`, update a meeting action item `propose_update_action_item`. Tools that are not enabled on the server do not appear; say so plainly.
+- **Questions across modules**, or unclear ones, may go through `chat`: the Manajio agent picks the data itself.
+- **"My tasks"** = tasks whose assignee (PIC) is this user.
+- **Changing data** (new task, task update, KPI realization, and every other `propose_*`) always takes two steps:
+  1. Create the proposal with `propose_create_task` (many at once: `propose_create_tasks`), `propose_update_task`, `propose_update_kpi`, or another `propose_*`. Show its content to the user and ask whether to run it.
+  2. **Only when the user clearly agrees**, call `confirm_action` with its `action_id` (several at once: `confirm_actions`). If the user declines, call `reject_action`. Never run a proposal without that approval.
+  - `confirm_action` results:
+    - `executed`: done; give the result and its link.
+    - `failed`: give the reason.
+    - `confirmed`: the Manajio app will run it.
+  - Never say data has changed before the status is `executed`. Pending proposals are listed by `list_actions`.
+- **Tasks for a project that does not exist in Task yet** (e.g. "create tasks from meeting X"):
+  - Do not tell the user to create the project themselves.
+  - Propose a new project with `propose_create_workspace` (name = the Meet project name from `list_projects`, or the meeting title), then `propose_create_task` / `propose_create_tasks` with its `workspace_action_id`. In Task, 1 project = 1 workspace.
+  - One approval for everything. Then `confirm_action` the project first, then its tasks.
+- **Data scope:** all data is limited to the user and the companies tied to their Manajio sign-in. If a tool refuses or returns nothing, say so plainly.
+- **Sources:** cite them: the meeting title and time, or the document file name.
+- **Language:** answer in the user's language, briefly.
