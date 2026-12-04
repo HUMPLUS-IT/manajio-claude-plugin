@@ -11,9 +11,9 @@ Saya ingin membuat task di Manajio: $ARGUMENTS
    - Hanya ada satu project yang masuk akal: pakai itu.
    - Ada beberapa dan ambigu: tanya saya dulu.
    - **Tidak ada yang cocok:** jangan suruh saya membuatnya. Usulkan **project baru** dengan `propose_create_workspace` (nama = nama project di Meet, atau judul rapat).
-3. **Usulkan task-nya** dengan `propose_create_task`: judul, due date (YYYY-MM-DD), dan PIC kalau ada. Untuk project yang baru diusulkan, pakai `workspace_action_id` dari usulan itu.
+3. **Usulkan task-nya**: satu task → `propose_create_task`; beberapa task (mis. semua tindak lanjut rapat) → `propose_create_tasks` sekaligus. Isi judul, due date (YYYY-MM-DD), dan PIC kalau ada. Untuk project yang baru diusulkan, pakai `workspace_action_id` dari usulan itu.
 4. **Tampilkan semua usulan** (project baru kalau ada, plus daftar task) dan minta **satu** persetujuan.
-5. **Setelah saya setuju dengan jelas:** jalankan `confirm_action` untuk usulan project **dulu**, baru untuk tiap task. Kalau saya menolak, panggil `reject_action` untuk usulan-usulan itu.
+5. **Setelah saya setuju dengan jelas:** jalankan `confirm_action` untuk usulan project **dulu**, baru task-task-nya (boleh sekaligus dengan `confirm_actions`, urut project dulu). Kalau saya menolak, panggil `reject_action` untuk usulan-usulan itu.
 6. **Laporkan hasilnya:**
    - `executed`: sebutkan link-nya.
    - `failed`: sebutkan alasannya.

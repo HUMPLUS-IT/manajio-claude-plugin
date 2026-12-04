@@ -1,6 +1,6 @@
 {
   "name": "manajio-staging",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "STAGING (untuk tes): Akses Manajio Meet, Task, dan Goal dari Claude Code lewat Manajio AI (MCP): tanya rapat, task, goal/KPI, dokumen perusahaan, dan usulkan perubahan yang dikonfirmasi di aplikasi.",
   "author": {
     "name": "HUMPLUS-IT"
