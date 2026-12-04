@@ -20,10 +20,20 @@ Data Manajio milik user (Meet, Task, Goal) tersedia lewat tools server MCP `mana
   - selain itu → `record_meeting` (link halaman rekam Meet).
 
   Rekaman masuk sebagai rapat di Meet; setelah diproses, baca dengan `ask_meetings`. Jangan mencoba mentranskrip sendiri.
+- **Isi project dari cerita user** (perusahaan, tim, siapa memimpin apa, produk, pasar), mis. sebelum membuat goal:
+  - struktur organisasi → `propose_set_org_structure`: susun pohon unitnya **hanya** dari yang user ceritakan (nama unit, pemimpin, jumlah orang, sub-unit), tampilkan dulu ke user, baru minta persetujuan;
+  - profil perusahaan → `propose_set_company_profile` (industri, pemilik, WhatsApp, profil dalam markdown);
+  - lalu goal → `propose_create_goal`, dan kalau perlu `propose_generate_goal` / `propose_update_goal`. Menyetujui (approve) goal tetap di aplikasi Goals.
+- **User punya FILE** di komputernya (Claude Code): `create_upload_link` dengan `kind` yang sesuai, lalu jalankan `command` dari hasilnya (`curl -T`, token sekali pakai 20 menit):
+  - `recording`: rekaman rapat ke Meet (sama dengan `create_recording_upload`);
+  - `knowledge`: dokumen pdf/docx/txt/md ke pengetahuan user;
+  - `org_structure` / `company_profile`: pdf/jpg/png untuk project di Goals (isi `workspace_id`).
+- **Dokumen/SOP yang user tulis di percakapan** dan minta disimpan → `add_knowledge_document` (markdown); cari lagi dengan `search_knowledge`.
+- **Lainnya** (usulan, dua langkah seperti di bawah): undang orang ke project `propose_invite_member`, komentar di task `propose_add_comment`, tautkan rapat ke project `propose_link_meeting_project`, ubah tindak lanjut rapat `propose_update_action_item`. Tool yang belum aktif di server tidak muncul; sampaikan apa adanya.
 - **Pertanyaan yang lintas modul** atau yang kurang jelas boleh lewat `chat`: agen Manajio memilih datanya sendiri.
 - **"Task saya"** = task yang PIC-nya user ini.
 - **Mengubah data** (task baru, ubah task, realisasi KPI), selalu dua langkah:
-  1. Buat usulan dengan `propose_create_task`, `propose_update_task`, atau `propose_update_kpi`. Tampilkan isinya ke user, lalu tanya "Jalankan?".
+  1. Buat usulan dengan `propose_create_task` (banyak sekaligus: `propose_create_tasks`), `propose_update_task`, `propose_update_kpi`, atau `propose_*` lainnya. Tampilkan isinya ke user, lalu tanya "Jalankan?".
   2. **Hanya kalau user menjawab setuju dengan jelas**, panggil `confirm_action` dengan `action_id`-nya. Kalau user menolak, panggil `reject_action`. Jangan pernah menjalankan usulan tanpa persetujuan.
   - Hasil `confirm_action`:
     - `executed`: sudah dijalankan; sebutkan hasil dan link-nya.

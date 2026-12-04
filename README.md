@@ -34,3 +34,7 @@ Repo ini private, jadi `marketplace add` butuh akses GitHub ke HUMPLUS-IT.
 | `manajio-staging` | `https://ai-staging.manajio.com/mcp` | Tes |
 
 Skill dan command kedua plugin sama. Kalau mengubah salah satu, ubah juga di folder plugin satunya. Command staging memakai prefix `/manajio-staging:` (mis. `/manajio-staging:record`).
+
+## Command
+
+- `/manajio:brief`, `/manajio:task`, `/manajio:record`, dan `/manajio:project-setup` (ceritakan perusahaan/tim: struktur organisasi, profil, lalu goal). Versi staging memakai prefix `/manajio-staging:`.
