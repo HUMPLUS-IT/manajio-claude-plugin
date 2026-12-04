@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "manajio-staging": {
-      "type": "http",
-      "url": "https://ai-staging.manajio.com/mcp"
-    }
-  }
-}

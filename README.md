@@ -6,8 +6,7 @@ Work with your Manajio **Meet, Task, and Goals** data from Claude Code, through 
 
 ```bash
 claude plugin marketplace add HUMPLUS-IT/manajio-claude-plugin
-claude plugin install manajio@manajio            # production: https://ai.manajio.com/mcp
-claude plugin install manajio-staging@manajio    # staging (testing): https://ai-staging.manajio.com/mcp
+claude plugin install manajio@manajio
 ```
 
 Then in Claude Code run `/mcp`, pick **manajio**, and choose **Authenticate**. Your browser opens Manajio AI: sign in with **Sign in with Manajio** (your Meet account) and approve the access on the consent page. You can also paste a Manajio personal token there instead.
@@ -34,14 +33,9 @@ Claude never changes Manajio data on its own. Each change is proposed first (`pr
 
 Data is limited to what the signed-in user can see in Manajio.
 
-## Servers
+## Server
 
-| Plugin | MCP server | For |
-|---|---|---|
-| `manajio` | `https://ai.manajio.com/mcp` | Users (production) |
-| `manajio-staging` | `https://ai-staging.manajio.com/mcp` | Testing |
-
-Both plugins ship the same skill and commands. When you change one, change the other too. Staging commands use the `/manajio-staging:` prefix (e.g. `/manajio-staging:record`).
+The plugin connects to the Manajio AI MCP server at `https://ai.manajio.com/mcp`.
 
 ## License
 
