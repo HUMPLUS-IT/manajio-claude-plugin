@@ -1,17 +1,17 @@
 ---
-description: Masukkan rekaman rapat ke Manajio Meet (file di komputer, link rekaman, atau rekam di Meet)
-argument-hint: "<path file audio | link rekaman> [judul]"
+description: Add a meeting recording to Manajio Meet (a file on your computer, a recording link, or record in Meet)
+argument-hint: "<audio file path | recording link> [title]"
 ---
 
-Saya ingin memasukkan rekaman rapat ke Manajio Meet: $ARGUMENTS
+I want to add a meeting recording to Manajio Meet: $ARGUMENTS
 
-1. **Kalau argumennya link** (`http`/`https`): panggil `import_recording` dengan link itu (dan judul kalau saya sebutkan).
-2. **Kalau argumennya path file di komputer saya**:
-   - Pastikan filenya ada dan formatnya audio/video yang didukung (mp3, wav, m4a, ogg, webm, mp4, aac, opus; maks. 300 MB).
-   - Panggil `create_upload_link` dengan `kind` `recording` (atau `create_recording_upload`), dengan judul kalau ada. Token yang didapat hanya bisa dipakai sekali dan berlaku 20 menit.
-   - Jalankan perintah dari field `command` hasil tool itu, dengan `<path file>` dan `<nama file>` diganti yang benar, lalu baca hasil JSON-nya. Kalau upload gagal karena koneksi, jalankan lagi dengan token yang sama.
-   - Jangan menampilkan, menyimpan, atau menulis token unggah di tempat lain.
-3. **Kalau tidak ada argumen, atau file tidak bisa dikirim dari sini** (misalnya tidak ada akses jaringan): panggil `record_meeting` dan beri saya link halaman rekam Meet untuk merekam atau mengunggah sendiri.
-4. **Kalau tool membalas bahwa impor langsung belum diaktifkan:** berikan link halaman rekam Meet dari balasan itu.
+1. **If the argument is a link** (`http`/`https`): call `import_recording` with that link (and the title if I gave one).
+2. **If the argument is a file path on my computer:**
+   - Check that the file exists and is a supported audio/video format (mp3, wav, m4a, ogg, webm, mp4, aac, opus; max 300 MB).
+   - Call `create_upload_link` with kind `recording` (or `create_recording_upload`), with the title if any. The token is single-use and valid for 20 minutes.
+   - Run the command from the tool result's `command` field, with `<path file>` and `<nama file>` replaced by the real values, then read the JSON it returns. If the upload fails on a connection error, run it again with the same token.
+   - Never show, store, or write the upload token anywhere else.
+3. **If there is no argument, or the file cannot be sent from here** (e.g. no network access): call `record_meeting` and give me the link to the Meet recording page, so I can record or upload it myself.
+4. **If the tool replies that direct import is not enabled yet:** give me the Meet recording page link from that reply.
 
-Laporkan hasilnya singkat: rapat sudah masuk dan sedang diproses (transkrip dan ringkasan). Setelah selesai, isinya bisa saya tanyakan lewat `ask_meetings`.
+Report briefly: the meeting is in and being processed (transcript and summary). Once done, I can ask about it with `ask_meetings`. Answer in my language.
