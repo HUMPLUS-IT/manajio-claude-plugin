@@ -1,40 +1,48 @@
-# Plugin Manajio untuk Claude Code
+# Manajio plugin for Claude Code
 
-Akses data Manajio **Meet, Task, dan Goal** dari Claude Code lewat Manajio AI (server MCP `one-manajio-ai`).
+Work with your Manajio **Meet, Task, and Goals** data from Claude Code, through Manajio AI (the `one-manajio-ai` MCP server).
 
-## Pasang
+## Install
 
 ```bash
 claude plugin marketplace add HUMPLUS-IT/manajio-claude-plugin
-claude plugin install manajio@manajio            # prod: https://ai.manajio.com/mcp
-claude plugin install manajio-staging@manajio    # staging (tes): https://ai-staging.manajio.com/mcp
+claude plugin install manajio@manajio            # production: https://ai.manajio.com/mcp
+claude plugin install manajio-staging@manajio    # staging (testing): https://ai-staging.manajio.com/mcp
 ```
 
-Lalu di Claude Code jalankan `/mcp` → pilih **manajio** → **Authenticate**. Browser membuka halaman login Manajio AI. Tempelkan token personal Manajio di sana. Tokennya didapat dari aplikasi Manajio (menu "Hubungkan ke ChatGPT/Claude"), atau minta ke tim AI selama masa uji.
+Then in Claude Code run `/mcp`, pick **manajio**, and choose **Authenticate**. Your browser opens Manajio AI: sign in with **Sign in with Manajio** (your Meet account) and approve the access on the consent page. You can also paste a Manajio personal token there instead.
 
-Repo ini private, jadi `marketplace add` butuh akses GitHub ke HUMPLUS-IT.
+## What's inside
 
-## Isi
-
-| Komponen | Fungsi |
+| Component | What it does |
 |---|---|
-| Server MCP `manajio` | Tools: rapat, workspace & task, goal & KPI, project memory, dokumen perusahaan, riwayat aktivitas, memori, dan usulan buat/ubah task & KPI |
-| Skill `manajio` | Mengarahkan Claude memakai tool yang tepat dan menjelaskan bahwa perubahan data hanya berupa usulan |
-| `/manajio:brief [hari]` | Briefing: task jatuh tempo, keputusan rapat, progres goal |
-| `/manajio:task <judul> [due] [PIC]` | Mengusulkan task baru |
-| `/manajio:record <file atau link> [judul]` | Memasukkan rekaman rapat ke Meet: unggah file dari komputer (link sekali pakai), impor dari link, atau link halaman rekam |
+| MCP server `manajio` | Tools for meetings, workspaces and tasks, goals and KPIs, project memory, company documents, recent activity, and memory, plus proposals to create or change data |
+| Skill `manajio` | Guides Claude to the right tool, and makes sure every change is a proposal you approve first |
+| `/manajio:brief [days]` | Briefing: tasks due, meeting decisions, goal progress |
+| `/manajio:task <title> [due] [assignee]` | Proposes a new task, including the project when it does not exist yet |
+| `/manajio:record <file or link> [title]` | Adds a meeting recording to Meet: upload a file from your computer (single-use link), import from a link, or get the recording page |
+| `/manajio:project-setup` | Describe your company or team: Claude proposes the org structure and company profile for the project, then a goal |
 
-**Keamanan:** AI tidak pernah mengubah data Manajio langsung. Semua `propose_*` menunggu konfirmasi user di aplikasi. Data terbatas pada user dan company yang terikat ke login.
+## Writing data
 
-## Server
+Claude never changes Manajio data on its own. Each change is proposed first (`propose_*`), shown to you, and only runs after you approve it in the chat:
 
-| Plugin | Server MCP | Untuk |
+- **Task:** create a project, create one or many tasks, update a task, add a comment, invite a member.
+- **Goals:** set the org structure and company profile (told in chat, or uploaded as a file), create a goal, generate it with AI, edit its brief, record a KPI realization. Approving a goal stays in the Goals app.
+- **Meet:** import or upload recordings.
+- **Knowledge:** save a document written in the chat, or upload one, so it can be searched later.
+
+Data is limited to what the signed-in user can see in Manajio.
+
+## Servers
+
+| Plugin | MCP server | For |
 |---|---|---|
-| `manajio` | `https://ai.manajio.com/mcp` | Pengguna (prod) |
-| `manajio-staging` | `https://ai-staging.manajio.com/mcp` | Tes |
+| `manajio` | `https://ai.manajio.com/mcp` | Users (production) |
+| `manajio-staging` | `https://ai-staging.manajio.com/mcp` | Testing |
 
-Skill dan command kedua plugin sama. Kalau mengubah salah satu, ubah juga di folder plugin satunya. Command staging memakai prefix `/manajio-staging:` (mis. `/manajio-staging:record`).
+Both plugins ship the same skill and commands. When you change one, change the other too. Staging commands use the `/manajio-staging:` prefix (e.g. `/manajio-staging:record`).
 
-## Command
+## License
 
-- `/manajio:brief`, `/manajio:task`, `/manajio:record`, dan `/manajio:project-setup` (ceritakan perusahaan/tim: struktur organisasi, profil, lalu goal). Versi staging memakai prefix `/manajio-staging:`.
+MIT, see [LICENSE](LICENSE).
