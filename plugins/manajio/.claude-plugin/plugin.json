@@ -1,6 +1,6 @@
 {
   "name": "manajio",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Work with Manajio Meet, Task, and Goals from Claude Code through Manajio AI (MCP): ask about meetings, tasks, goals/KPIs and company documents, and propose changes you approve in the chat.",
   "author": {
     "name": "HUMPLUS-IT"
