@@ -4,18 +4,13 @@
     "name": "HUMPLUS-IT"
   },
   "metadata": {
-    "description": "Manajio plugins for Claude Code"
+    "description": "Manajio plugin for Claude Code"
   },
   "plugins": [
     {
       "name": "manajio",
       "source": "./plugins/manajio",
       "description": "Work with Manajio Meet, Task, and Goals from Claude Code through Manajio AI (MCP) - https://ai.manajio.com"
-    },
-    {
-      "name": "manajio-staging",
-      "source": "./plugins/manajio-staging",
-      "description": "STAGING for testing: Manajio AI at https://ai-staging.manajio.com"
     }
   ]
 }
