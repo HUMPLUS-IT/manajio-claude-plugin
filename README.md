@@ -26,7 +26,7 @@ Then in Claude Code run `/mcp`, pick **manajio**, and choose **Authenticate**. Y
 
 Claude never changes Manajio data on its own. Each change is proposed first (`propose_*`), shown to you, and only runs after you approve it in the chat:
 
-- **Task:** create a project, create one or many tasks, update a task, add a comment, invite a member.
+- **Task:** create a project, create one or many tasks, update a task, add a comment. Members and roles (inviting, removing, changing roles) are managed in the Manajio apps, never by Claude.
 - **Goals:** set the org structure and company profile (told in chat, or uploaded as a file), create a goal, generate it with AI, edit its brief, record a KPI realization. Approving a goal stays in the Goals app.
 - **Meet:** import or upload recordings.
 - **Knowledge:** save a document written in the chat, or upload one, so it can be searched later.
