@@ -1,7 +1,8 @@
 {
   "name": "manajio",
   "owner": {
-    "name": "HUMPLUS-IT"
+    "name": "Manajio",
+    "url": "https://manajio.com"
   },
   "metadata": {
     "description": "Manajio plugin for Claude Code"
