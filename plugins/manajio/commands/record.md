@@ -11,7 +11,8 @@ I want to add a meeting recording to Manajio Meet: $ARGUMENTS
    - Call `create_upload_link` with kind `recording` (or `create_recording_upload`), with the title if any. The token is single-use and valid for 20 minutes.
    - Run the command from the tool result's `command` field, with `<path file>` and `<nama file>` replaced by the real values, then read the JSON it returns. If the upload fails on a connection error, run it again with the same token.
    - Never show, store, or write the upload token anywhere else.
-3. **If there is no argument, or the file cannot be sent from here** (e.g. no network access): call `record_meeting` and give me the link to the Meet recording page, so I can record or upload it myself.
-4. **If the tool replies that direct import is not enabled yet:** give me the Meet recording page link from that reply.
+3. **If the file cannot be sent from here** (no shell or no network access): give me the `page_url` from the `create_upload_link` result; I open it in a browser and pick the file.
+4. **If there is no argument:** call `record_meeting` and give me the link to the Meet recording page, so I can record or upload it myself.
+5. **If the tool replies that direct import is not enabled yet:** give me the Meet recording page link from that reply.
 
 Report briefly: the meeting is in and being processed (transcript and summary). Once done, I can ask about it with `ask_meetings`. Answer in my language.
