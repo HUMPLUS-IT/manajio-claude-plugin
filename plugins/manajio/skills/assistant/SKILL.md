@@ -9,6 +9,7 @@ The user's Manajio data (Meet, Task, Goals) is available through the tools of th
 
 - **Get data from the tools, never make it up.** Pick the narrowest tool:
   - meetings: `ask_meetings`
+  - the meetings of one project: `list_meetings` with that project's `workspace_id`, then `get_meeting` for each (never all meetings)
   - tasks: `list_workspaces`, then `get_workspace_tasks`
   - who is in a project (and who a task can be assigned to): `list_project_members`
   - goals/KPIs: `list_goals`, then `get_goal`
