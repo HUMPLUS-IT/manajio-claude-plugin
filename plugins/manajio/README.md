@@ -19,14 +19,14 @@ Then run `/mcp`, pick **manajio**, and choose **Authenticate**. Your browser ope
 | Skill `manajio` | Guides Claude to the right tool, and makes sure every change is a proposal you approve first |
 | `/manajio:brief [days]` | Briefing: tasks due, meeting decisions, goal progress |
 | `/manajio:task <title> [due] [assignee]` | Proposes a new task, including the project when it does not exist yet |
-| `/manajio:record <file or link> [title]` | Adds a meeting recording to Meet: upload a file (single-use link), import from a link, or get the recording page |
+| `/manajio:record <file or link> [title]` | Adds a meeting recording to Meet: upload a file (single-use link, or an upload page in the browser), import from a link, or get the recording page |
 | `/manajio:project-setup` | Describe your company or team: Claude proposes the org structure and company profile for the project, then a goal |
 
 ## Writing data
 
 Claude never changes Manajio data on its own. Each change is proposed first (`propose_*`), shown to you, and only runs after you approve it:
 
-- **Task:** create a project, create one or many tasks (assigned to a project member), update a task, add a comment. Members and roles (inviting, removing, changing roles) are managed in the Manajio apps, never by Claude.
+- **Task:** create a project, create one or many tasks (assigned to a project member: Claude can list a project's members to pick the assignee), update a task, add a comment. Members and roles (inviting, removing, changing roles) are managed in the Manajio apps, never by Claude.
 - **Goals:** set the org structure and company profile, create a goal, generate it with AI, edit its brief, record a KPI realization. Approving a goal stays in the Goals app.
 - **Meet:** import or upload recordings.
 - **Knowledge:** save a document written in the chat, or upload one, so it can be searched later.
