@@ -23,6 +23,39 @@ Then run `/mcp`, pick **plugin:manajio:ai**, and choose **Authenticate**. Your b
 | `/manajio:record <file or link> [title]` | Adds a meeting recording to Meet: upload a file (single-use link, or an upload page in the browser), import from a link, or get the recording page |
 | `/manajio:project-setup` | Describe your company or team: Claude proposes the org structure and company profile for the project, then a goal |
 
+## Tools
+
+The MCP server gives Claude these tools after you sign in (the same ones as the Manajio connector). Reading is instant; every change is a proposal you approve first.
+
+**Meetings (Manajio Meet)**
+- List your meetings, and read one in full: summary, decisions, follow-ups, mind map outline, and the complete transcript.
+- Ask questions across your meetings, with the meeting cited.
+- Add a recording: import it from a link, upload a file through a single-use link or upload page, or open the Meet recording page.
+
+**Projects and tasks (Manajio Task)**
+- List your projects, read a project's tasks (status, assignee, due date) and its members.
+- Propose a new project, one or many new tasks (assigned to project members), and task changes (status, assignee, due date, title).
+
+**Goals and KPIs (Manajio Goals)**
+- List approved goals and read a goal with its KPIs per department.
+- Propose a KPI realization.
+
+**Knowledge, memory and activity**
+- Search company documents shared with you, and save a document you write in the chat.
+- Read a project's memory (decisions, open items across Meet, Task and Goals) and your recent activity.
+- Save a memory about your preferences.
+
+**Approvals**
+- List your pending proposals, run the ones you approve, or reject them.
+
+**Ask Manajio AI**
+- Hand a question across Meet, Task and Goals to the Manajio agent, which picks the data itself.
+
+**When enabled for your organization**
+- Task: comment on a task.
+- Goals: set a project's org structure and company profile, create a goal, generate it with AI, edit its brief.
+- Meet: link a meeting to a project, update a meeting's action items, send the Manajio bot into an online meeting.
+
 ## Writing data
 
 Claude never changes Manajio data on its own. Each change is proposed first (`propose_*`), shown to you, and only runs after you approve it:
