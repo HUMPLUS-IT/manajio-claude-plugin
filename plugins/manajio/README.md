@@ -9,14 +9,14 @@ claude plugin marketplace add HUMPLUS-IT/manajio-claude-plugin
 claude plugin install manajio@manajio
 ```
 
-Then run `/mcp`, pick **manajio**, and choose **Authenticate**. Your browser opens Manajio AI: sign in with **Login dengan Manajio** (your Manajio Meet account) and approve the access on the consent page. You can also paste a Manajio personal token there instead.
+Then run `/mcp`, pick **plugin:manajio:ai**, and choose **Authenticate**. Your browser opens Manajio AI: sign in with **Login dengan Manajio** (your Manajio Meet account) and approve the access on the consent page. You can also paste a Manajio personal token there instead.
 
 ## What's inside
 
 | Component | What it does |
 |---|---|
-| MCP server `manajio` | Remote tools for meetings, projects and tasks, project members, goals and KPIs, project memory, company documents, recent activity and memory, plus proposals to create or change data |
-| Skill `manajio` | Guides Claude to the right tool, and makes sure every change is a proposal you approve first |
+| MCP server `ai` (shown as `plugin:manajio:ai`) | Remote tools for meetings, projects and tasks, project members, goals and KPIs, project memory, company documents, recent activity and memory, plus proposals to create or change data |
+| Skill `assistant` (`manajio:assistant`) | Guides Claude to the right tool, and makes sure every change is a proposal you approve first |
 | `/manajio:brief [days]` | Briefing: tasks due, meeting decisions, goal progress |
 | `/manajio:task <title> [due] [assignee]` | Proposes a new task, including the project when it does not exist yet |
 | `/manajio:record <file or link> [title]` | Adds a meeting recording to Meet: upload a file (single-use link, or an upload page in the browser), import from a link, or get the recording page |

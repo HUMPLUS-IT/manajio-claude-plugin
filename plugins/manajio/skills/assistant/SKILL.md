@@ -1,11 +1,11 @@
 ---
-name: manajio
+name: assistant
 description: Use when the user asks about their work in Manajio - meetings (rapat, keputusan, tindak lanjut), tasks (task, tugas, PIC, deadline, workspace), goals/KPI (goal, GRD, target, realisasi), company documents/SOP, projects, or what they did recently. Also when they want to create or change data in Manajio (tasks, projects, goals, KPIs, org structure, company profile, documents, recordings).
 ---
 
 # Manajio
 
-The user's Manajio data (Meet, Task, Goals) is available through the tools of the `manajio` MCP server.
+The user's Manajio data (Meet, Task, Goals) is available through the tools of the plugin's `ai` MCP server (Manajio AI).
 
 - **Get data from the tools, never make it up.** Pick the narrowest tool:
   - meetings: `ask_meetings`

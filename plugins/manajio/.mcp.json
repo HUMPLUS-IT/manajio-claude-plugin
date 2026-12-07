@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "manajio": {
+    "ai": {
       "type": "http",
       "url": "https://ai.manajio.com/mcp"
     }
