@@ -1,5 +1,7 @@
 # Manajio plugin for Claude Code
 
+![Manajio](assets/icon.png)
+
 Work with your Manajio **Meet, Task, and Goals** data from Claude Code, through Manajio AI (the `one-manajio-ai` MCP server at `https://ai.manajio.com/mcp`). Ask about your meetings, tasks, goals and KPIs, company documents and recent activity, and let Claude propose changes that only run after you approve them.
 
 ## Install
