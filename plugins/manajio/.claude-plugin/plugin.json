@@ -1,10 +1,18 @@
 {
   "name": "manajio",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Work with Manajio Meet, Task, and Goals from Claude Code through Manajio AI (MCP): ask about meetings, tasks, goals/KPIs and company documents, and propose changes you approve in the chat.",
   "author": {
-    "name": "HUMPLUS-IT"
+    "name": "HUMPLUS-IT",
+    "url": "https://manajio.com"
   },
+  "homepage": "https://ai.manajio.com",
+  "repository": "https://github.com/HUMPLUS-IT/manajio-claude-plugin",
+  "documentationUrl": "https://github.com/HUMPLUS-IT/manajio-claude-plugin/blob/main/plugins/manajio/README.md",
+  "supportUrl": "https://ai.manajio.com/support",
+  "privacyPolicyUrl": "https://manajio.com/privacy-policy",
+  "termsOfServiceUrl": "https://manajio.com/terms-and-conditions",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "manajio",
     "meet",

@@ -37,6 +37,12 @@ Data is limited to what the signed-in user can see in Manajio.
 
 The plugin connects to the Manajio AI MCP server at `https://ai.manajio.com/mcp`.
 
+## Data & privacy
+
+Nothing runs on your machine: the plugin is configuration only (an HTTP MCP server, a skill and slash commands). Tool arguments, your Manajio sign-in token and any file you choose to upload go to `https://ai.manajio.com` over HTTPS. Full details are in [plugins/manajio/README.md](plugins/manajio/README.md#data--privacy).
+
+[Privacy policy](https://manajio.com/privacy-policy) · [Terms](https://manajio.com/terms-and-conditions) · [Support](https://ai.manajio.com/support)
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
